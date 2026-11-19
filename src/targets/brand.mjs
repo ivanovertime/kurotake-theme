@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const SEGMENTS = ["tip", "leaf", "left", "right", "base"];
+const SEGMENTS = ["top", "upperRight", "middle", "base", "bottomRight"];
 
 function readPaths(root) {
   const source = readFileSync(join(root, "assets/logo.svg"), "utf8");
@@ -49,29 +49,29 @@ export function brandAssets(root, palette) {
   const c = palette.roles;
   const paths = readPaths(root);
   const primary = {
-    tip: c.accentLighter,
-    leaf: c.leaf,
-    left: c.sage,
-    right: c.accent,
-    base: c.olive
+    top: c.accentLighter,
+    upperRight: c.leaf,
+    middle: c.accent,
+    base: c.olive,
+    bottomRight: c.accentDeep
   };
 
   return {
     "ports/brand/kurotake-mark.svg": render(paths, primary),
     "ports/brand/kurotake-icon.svg": renderIcon(paths, primary, c.surface),
     "ports/brand/kurotake-mark-on-light.svg": render(paths, {
-      tip: c.accent,
-      leaf: c.leafOnLight,
-      left: c.olive,
-      right: c.accentDeep,
-      base: c.accentDarkest
+      top: c.accent,
+      upperRight: c.leafOnLight,
+      middle: c.accentDeep,
+      base: c.accentDarkest,
+      bottomRight: c.olive
     }),
     "ports/brand/kurotake-mark-mono.svg": render(paths, {
-      tip: "currentColor",
-      leaf: "currentColor",
-      left: "currentColor",
-      right: "currentColor",
-      base: "currentColor"
+      top: "currentColor",
+      upperRight: "currentColor",
+      middle: "currentColor",
+      base: "currentColor",
+      bottomRight: "currentColor"
     })
   };
 }
