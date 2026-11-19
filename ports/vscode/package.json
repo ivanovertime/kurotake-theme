@@ -24,6 +24,12 @@
     "directory": "ports/vscode"
   },
   "icon": "icon.png",
+  "files": [
+    "themes",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
   "galleryBanner": {
     "color": "#0d0d0d",
     "theme": "dark"

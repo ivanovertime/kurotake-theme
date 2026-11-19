@@ -262,6 +262,7 @@ export function manifest(palette, version) {
       directory: "ports/vscode"
     },
     icon: "icon.png",
+    files: ["themes", "icon.png", "README.md", "LICENSE"],
     galleryBanner: {
       color: c.bg,
       theme: "dark"
