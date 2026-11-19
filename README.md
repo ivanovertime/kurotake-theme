@@ -1,0 +1,80 @@
+# Kurotake
+
+Charcoal and bamboo-green theme, generated for every app from one palette.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="ports/brand/kurotake-mark.svg">
+  <img alt="Kurotake bamboo shoot" src="ports/brand/kurotake-mark-on-light.svg" width="112">
+</picture>
+
+## Ports
+
+| App | File | Install |
+|---|---|---|
+| VS Code / VSCodium | `ports/vscode/` | extension directory or `.vsix` |
+| herdr | `ports/herdr/kurotake.json` | `~/.config/herdr-app/themes/` |
+| OpenCode | `ports/opencode/kurotake.json` | `~/.config/opencode/themes/` |
+| cosmic-term | `ports/cosmic-term/kurotake.ron` | Settings → Color schemes → Import |
+| Brand | `ports/brand/` | SVG mark and PNG renders |
+
+## Use
+
+### VSCodium / VS Code
+
+Until the extension is published, install the unpacked directory:
+
+```bash
+cp -r ports/vscode ~/.vscode-oss/extensions/kurotake.kurotake-theme-1.0.0
+```
+
+Then set `"workbench.colorTheme": "Kurotake"`. Build a `.vsix` with
+`npx @vscode/vsce package` inside `ports/vscode`.
+
+### herdr
+
+```bash
+mkdir -p ~/.config/herdr-app/themes
+cp ports/herdr/kurotake.json ~/.config/herdr-app/themes/
+```
+
+Pick Kurotake in the theme menu or set it on a layout.
+
+### OpenCode
+
+```bash
+mkdir -p ~/.config/opencode/themes
+cp ports/opencode/kurotake.json ~/.config/opencode/themes/
+```
+
+Select it with `theme.name` in `cli.json` or the `/theme` picker.
+
+### cosmic-term
+
+Open Settings → Color schemes → Import and choose
+`ports/cosmic-term/kurotake.ron`. Import is intentional: cosmic-term writes
+its own color scheme map under `~/.config/cosmic/`, so that file should not be
+symlinked from a package store.
+
+## Development
+
+```bash
+npm run build   # write ports/ from palette.json
+npm run check   # fail if ports/ is stale
+npm run icons   # render PNGs from the SVGs (requires Inkscape)
+```
+
+`palette.json` is the only source of colors. Roles resolve `$ramps.gray.900`,
+`$extra.sage`, `$ansi.normal.white` and similar references. `src/targets/`
+maps roles to each app; `ports/` is generated and should not be edited by hand.
+
+## Mark
+
+`assets/logo.svg` is the cleaned four-segment bamboo shoot. The brand target
+colors the tip, sheaths and base from the palette; the mono variant uses
+`currentColor`. The extension icon is the same mark in a charcoal rounded tile
+(`ports/brand/kurotake-icon.svg`). If the mark originates from a third-party
+icon set, record its license here before publishing.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
