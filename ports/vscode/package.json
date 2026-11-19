@@ -1,0 +1,40 @@
+{
+  "name": "kurotake-theme",
+  "publisher": "kurotake",
+  "displayName": "Kurotake",
+  "description": "Charcoal and bamboo-green theme for VS Code and VSCodium",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "bamboo",
+    "charcoal",
+    "green"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivanovertime/kurotake-theme.git",
+    "directory": "ports/vscode"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0d0d0d",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Kurotake",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kurotake-color-theme.json"
+      }
+    ]
+  }
+}
