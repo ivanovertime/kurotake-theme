@@ -1,0 +1,16 @@
+{
+  "name": "kurotake-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kurotake — charcoal and bamboo-green theme for editors and terminals",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/build.mjs --check",
+    "icons": "node src/render-icons.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
