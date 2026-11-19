@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const SEGMENTS = ["tip", "left", "right", "base"];
+const SEGMENTS = ["tip", "leaf", "left", "right", "base"];
 
 function readPaths(root) {
   const source = readFileSync(join(root, "assets/logo.svg"), "utf8");
@@ -50,6 +50,7 @@ export function brandAssets(root, palette) {
   const paths = readPaths(root);
   const primary = {
     tip: c.accentLighter,
+    leaf: c.leaf,
     left: c.sage,
     right: c.accent,
     base: c.olive
@@ -60,12 +61,14 @@ export function brandAssets(root, palette) {
     "ports/brand/kurotake-icon.svg": renderIcon(paths, primary, c.surface),
     "ports/brand/kurotake-mark-on-light.svg": render(paths, {
       tip: c.accent,
+      leaf: c.leafOnLight,
       left: c.olive,
       right: c.accentDeep,
       base: c.accentDarkest
     }),
     "ports/brand/kurotake-mark-mono.svg": render(paths, {
       tip: "currentColor",
+      leaf: "currentColor",
       left: "currentColor",
       right: "currentColor",
       base: "currentColor"

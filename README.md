@@ -69,8 +69,9 @@ maps roles to each app; `ports/` is generated and should not be edited by hand.
 
 ## Mark
 
-`assets/logo.svg` is the cleaned four-segment bamboo shoot. The brand target
-colors the tip, sheaths and base from the palette; the mono variant uses
+`assets/logo.svg` is the cleaned bamboo shoot. Its tip is split by a
+negative-space gap into a left leaf and the main spear. The brand target colors
+the tip, leaf, sheaths and base from the palette; the mono variant uses
 `currentColor`. The extension icon is the same mark in a charcoal rounded tile
 (`ports/brand/kurotake-icon.svg`). If the mark originates from a third-party
 icon set, record its license here before publishing.

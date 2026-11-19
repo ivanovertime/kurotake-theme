@@ -153,6 +153,8 @@
     "accentLighter": "$ramps.green.200",
     "accentDeep": "$ramps.green.600",
     "accentDarkest": "$ramps.green.700",
+    "leaf": "$extra.sage",
+    "leafOnLight": "$ramps.green.500",
     "sage": "$extra.sage",
     "olive": "$extra.olive",
     "sand": "$extra.sand",
