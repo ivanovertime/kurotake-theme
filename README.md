@@ -71,11 +71,11 @@ maps roles to each app; `ports/` is generated and should not be edited by hand.
 
 `assets/logo.svg` is the cleaned layered bamboo shoot: a top spear, an upper
 leaf, a middle sheath, a base and a lower leaf, all separated by negative space.
-The base is cropped to a circle at the bottom; the leaves are untouched. The
-brand target colors them from the palette; the mono variant uses
-`currentColor`. The extension icon is the same mark in a charcoal rounded tile
-(`ports/brand/kurotake-icon.svg`). If the mark originates from a third-party
-icon set, record its license here before publishing.
+The base and lower leaf share the same circular crop at the bottom; the upper
+leaves are untouched. The brand target colors them from the palette; the mono
+variant uses `currentColor`. The extension icon is the same mark in a charcoal
+rounded tile (`ports/brand/kurotake-icon.svg`). If the mark originates from a
+third-party icon set, record its license here before publishing.
 
 ## License
 
