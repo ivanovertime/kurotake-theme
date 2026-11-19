@@ -1,13 +1,14 @@
-# Kurotake
-
-Charcoal and bamboo-green theme, generated for every app from one palette.
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="ports/brand/kurotake-mark.svg">
     <img alt="Kurotake bamboo shoot" src="ports/brand/kurotake-mark-on-light.svg" width="112">
   </picture>
 </p>
+
+# Kurotake
+
+Charcoal and bamboo-green theme, generated for every app from one palette.
+
 
 ## Ports
 
