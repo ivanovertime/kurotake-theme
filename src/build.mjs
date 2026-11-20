@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { loadPalette } from "./lib/palette.mjs";
 import { brandAssets } from "./targets/brand.mjs";
+import { cosmicTheme } from "./targets/cosmic-theme.mjs";
 import { cosmicTermTheme } from "./targets/cosmic-term.mjs";
 import { herdrTheme } from "./targets/herdr.mjs";
 import { opencodeTheme } from "./targets/opencode.mjs";
@@ -22,7 +23,8 @@ const outputs = new Map([
   ["ports/vscode/LICENSE", readFileSync(join(root, "LICENSE"), "utf8")],
   ["ports/herdr/kurotake.json", json(herdrTheme(palette))],
   ["ports/opencode/kurotake.json", json(opencodeTheme(palette))],
-  ["ports/cosmic-term/kurotake.ron", cosmicTermTheme(palette)]
+  ["ports/cosmic-term/kurotake.ron", cosmicTermTheme(palette)],
+  ["ports/cosmic-theme/kurotake-dark.ron", cosmicTheme(root, palette)]
 ]);
 
 for (const [path, content] of Object.entries(brandAssets(root, palette))) {
