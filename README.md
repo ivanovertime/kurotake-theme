@@ -59,6 +59,9 @@ Open cosmic-term → **View → Color schemes…** → **Dark** → **Import** a
 If a profile is set as default, set the scheme on that profile too. Import is
 intentional: cosmic-term writes its own color scheme map under
 `~/.config/cosmic/`, so that file should not be symlinked from a package store.
+The desktop appearance file (`ports/cosmic-theme/kurotake-dark.ron`) is not a
+terminal scheme: cosmic-term will reject its `palette` field. Import it in
+Settings → Desktop → Appearance instead.
 
 ### COSMIC desktop
 
