@@ -17,7 +17,7 @@ Charcoal and bamboo-green theme, generated for every app from one palette.
 | VS Code / VSCodium | `ports/vscode/` | extension directory or `.vsix` |
 | herdr | `ports/herdr/kurotake.json` | `~/.config/herdr-app/themes/` |
 | OpenCode | `ports/opencode/kurotake.json` | `~/.config/opencode/themes/` |
-| cosmic-term | `ports/cosmic-term/kurotake.ron` | Settings → Color schemes → Import |
+| cosmic-term | `ports/cosmic-term/kurotake.ron` | View → Color schemes → Import |
 | COSMIC desktop | `ports/cosmic-theme/kurotake-dark.ron` | Settings → Desktop → Appearance → Import |
 | Brand | `ports/brand/` | SVG mark and PNG renders |
 
@@ -54,14 +54,15 @@ Select it with `theme.name` in `cli.json` or the `/theme` picker.
 
 ### cosmic-term
 
-Open Settings → Color schemes → Import and choose
+Open cosmic-term → **View → Color schemes…** → **Dark** → **Import** and choose
 `ports/cosmic-term/kurotake.ron`, then select **Kurotake** in the scheme list.
-Import is intentional: cosmic-term writes its own color scheme map under
+If a profile is set as default, set the scheme on that profile too. Import is
+intentional: cosmic-term writes its own color scheme map under
 `~/.config/cosmic/`, so that file should not be symlinked from a package store.
 
 ### COSMIC desktop
 
-Open Settings → Desktop → Appearance → Import and choose
+Open Settings → Desktop → Appearance → **Dark** → **Import** and choose
 `ports/cosmic-theme/kurotake-dark.ron`, then select **Kurotake**. Colors come
 from `palette.json`; spacing, corner radii, gaps, frosted settings and hints
 come from `assets/cosmic-dark-template.ron`. Re-import after a palette change.
