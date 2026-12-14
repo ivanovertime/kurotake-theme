@@ -1,0 +1,239 @@
+// Emits ports/emacs/kurotake-theme.el. The elisp is kept declarative: all
+// blending happens here at build time, and the faces below are grouped
+// per package, doom-themes style.
+export function emacsTheme(palette) {
+  const c = palette.roles;
+
+  const blend = (over, base, alpha) => {
+    const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    const channel = (a, b) =>
+      Math.round(a * alpha + b * (1 - alpha)).toString(16).padStart(2, "0");
+    const [r1, g1, b1] = rgb(over);
+    const [r2, g2, b2] = rgb(base);
+    return `#${channel(r1, r2)}${channel(g1, g2)}${channel(b1, b2)}`;
+  };
+
+  // Colors the faces below refer to by their elisp names.
+  const vars = [
+    ["bg", c.bg],
+    ["surface", c.surface],
+    ["raised", c.raised],
+    ["border", c.border],
+    ["dim", c.dim],
+    ["muted", c.muted],
+    ["fg", c.fg],
+    ["selection", blend(c.accent, c.bg, 0.3)],
+    ["accent", c.accent],
+    ["accent-light", c.accentLight],
+    ["accent-dim", blend(c.accent, c.bg, 0.65)],
+    ["accent-soft", blend(c.accent, c.bg, 0.15)],
+    ["sage", c.sage],
+    ["sand", c.sand],
+    ["comment", c.comment],
+    ["warning", c.warning],
+    ["error", c.error],
+    ["error-soft", blend(c.error, c.bg, 0.15)],
+    ["orange", c.orange],
+    ["mint", c.mint],
+    ["red", palette.ramps.red["400"]]
+  ];
+
+  const faces = [];
+  const group = (title) => faces.push(`   ;; ${title}`);
+  const face = (name, spec) => faces.push(`   \`(${name} ((,class ${spec})))`);
+
+  group("Base");
+  face("default", "(:background ,bg :foreground ,fg)");
+  face("cursor", "(:background ,accent)");
+  face("region", "(:background ,selection)");
+  face("secondary-selection", "(:background ,raised)");
+  face("highlight", "(:background ,raised)");
+  face("hl-line", "(:background ,surface)");
+  face("shadow", "(:foreground ,muted)");
+  face("fringe", "(:background ,bg :foreground ,border)");
+  face("vertical-border", "(:foreground ,border)");
+  face("window-divider", "(:foreground ,border)");
+  face("window-divider-first-pixel", "(:foreground ,border)");
+  face("window-divider-last-pixel", "(:foreground ,border)");
+  face("scroll-bar", "(:background ,surface)");
+  face("tooltip", "(:background ,surface :foreground ,fg)");
+  face("button", "(:foreground ,accent :underline t)");
+  face("link", "(:foreground ,accent :underline t)");
+  face("link-visited", "(:foreground ,accent-dim :underline t)");
+  face("error", "(:foreground ,error)");
+  face("warning", "(:foreground ,warning)");
+  face("success", "(:foreground ,accent)");
+
+  group("Chrome");
+  face("mode-line", "(:background ,surface :foreground ,accent :box nil)");
+  face("mode-line-inactive", "(:background ,surface :foreground ,dim :box nil)");
+  face("mode-line-buffer-id", "(:foreground ,accent :weight bold)");
+  face("mode-line-emphasis", "(:foreground ,fg)");
+  face("mode-line-highlight", "(:foreground ,accent)");
+  face("header-line", "(:background ,surface :foreground ,fg :box nil)");
+  face("minibuffer-prompt", "(:foreground ,accent :weight bold)");
+  face("line-number", "(:background ,bg :foreground ,dim)");
+  face("line-number-current-line", "(:background ,bg :foreground ,accent)");
+  face("tab-bar", "(:background ,surface :foreground ,dim)");
+  face("tab-bar-tab", "(:background ,bg :foreground ,fg)");
+  face("tab-bar-tab-inactive", "(:background ,surface :foreground ,dim)");
+
+  group("Search and matching");
+  face("isearch", "(:background ,accent :foreground ,bg)");
+  face("isearch-fail", "(:background ,error :foreground ,bg)");
+  face("lazy-highlight", "(:background ,raised :foreground ,fg)");
+  face("match", "(:background ,raised :foreground ,accent)");
+  face("show-paren-match", "(:foreground ,accent :weight bold)");
+  face("show-paren-mismatch", "(:background ,error :foreground ,bg)");
+  face("trailing-whitespace", "(:background ,error)");
+  face("whitespace-space", "(:foreground ,border)");
+  face("whitespace-tab", "(:foreground ,border)");
+  face("whitespace-newline", "(:foreground ,border)");
+
+  group("Font lock");
+  face("font-lock-comment-face", "(:foreground ,comment :slant italic)");
+  face("font-lock-comment-delimiter-face", "(:foreground ,comment :slant italic)");
+  face("font-lock-string-face", "(:foreground ,accent-light)");
+  face("font-lock-doc-face", "(:foreground ,accent-light :slant italic)");
+  face("font-lock-keyword-face", "(:foreground ,sage)");
+  face("font-lock-builtin-face", "(:foreground ,sand)");
+  face("font-lock-function-name-face", "(:foreground ,accent)");
+  face("font-lock-variable-name-face", "(:foreground ,fg)");
+  face("font-lock-type-face", "(:foreground ,sage)");
+  face("font-lock-constant-face", "(:foreground ,warning)");
+  face("font-lock-number-face", "(:foreground ,warning)");
+  face("font-lock-operator-face", "(:foreground ,orange)");
+  face("font-lock-preprocessor-face", "(:foreground ,orange)");
+  face("font-lock-negation-char-face", "(:foreground ,error)");
+  face("font-lock-warning-face", "(:foreground ,error :weight bold)");
+  face("font-lock-regexp-grouping-backslash", "(:foreground ,orange)");
+  face("font-lock-regexp-grouping-construct", "(:foreground ,sand)");
+
+  group("Completion");
+  face("completions-common-part", "(:foreground ,accent :weight bold)");
+  face("completions-first-difference", "(:foreground ,sand)");
+  face("vertico-current", "(:background ,raised :foreground ,accent)");
+  face("vertico-group-title", "(:foreground ,accent :weight bold)");
+  face("vertico-group-separator", "(:foreground ,border)");
+  face("marginalia-documentation", "(:foreground ,muted)");
+  face("marginalia-file-name", "(:foreground ,fg)");
+  face("marginalia-size", "(:foreground ,muted)");
+  face("marginalia-date", "(:foreground ,muted)");
+  face("marginalia-mode", "(:foreground ,sand)");
+  face("marginalia-type", "(:foreground ,accent-dim)");
+
+  group("Org");
+  face("org-level-1", "(:foreground ,accent :weight bold)");
+  face("org-level-2", "(:foreground ,sage :weight bold)");
+  face("org-level-3", "(:foreground ,accent-light :weight bold)");
+  face("org-level-4", "(:foreground ,sand :weight bold)");
+  face("org-level-5", "(:foreground ,orange :weight bold)");
+  face("org-level-6", "(:foreground ,warning :weight bold)");
+  face("org-level-7", "(:foreground ,mint :weight bold)");
+  face("org-level-8", "(:foreground ,muted :weight bold)");
+  face("org-document-title", "(:foreground ,fg :weight bold :height 1.2)");
+  face("org-document-info", "(:foreground ,muted)");
+  face("org-todo", "(:foreground ,error :weight bold)");
+  face("org-done", "(:foreground ,accent :weight bold)");
+  face("org-headline-done", "(:foreground ,dim)");
+  face("org-block", "(:background ,surface :extend t)");
+  face("org-block-begin-line", "(:background ,surface :foreground ,dim :slant italic :extend t)");
+  face("org-block-end-line", "(:background ,surface :foreground ,dim :slant italic :extend t)");
+  face("org-code", "(:background ,surface :foreground ,warning)");
+  face("org-verbatim", "(:background ,surface :foreground ,accent-light)");
+  face("org-link", "(:foreground ,accent :underline t)");
+  face("org-date", "(:foreground ,sand :underline t)");
+  face("org-special-keyword", "(:foreground ,orange)");
+  face("org-property-value", "(:foreground ,fg)");
+  face("org-tag", "(:foreground ,sage)");
+  face("org-priority", "(:foreground ,error)");
+  face("org-checkbox", "(:foreground ,accent)");
+  face("org-table", "(:foreground ,fg)");
+  face("org-formula", "(:foreground ,warning)");
+  face("org-agenda-date", "(:foreground ,accent :weight bold)");
+  face("org-agenda-date-today", "(:foreground ,mint :weight bold :underline t)");
+  face("org-agenda-date-weekend", "(:foreground ,muted)");
+  face("org-agenda-structure", "(:foreground ,sage :weight bold)");
+  face("org-agenda-done", "(:foreground ,dim)");
+  face("org-scheduled", "(:foreground ,accent)");
+  face("org-scheduled-today", "(:foreground ,mint)");
+  face("org-deadline-warning", "(:foreground ,error :weight bold)");
+  face("org-upcoming-deadline", "(:foreground ,warning)");
+
+  group("Magit");
+  face("magit-section-heading", "(:foreground ,accent :weight bold)");
+  face("magit-section-highlight", "(:background ,surface)");
+  face("magit-branch-local", "(:foreground ,accent)");
+  face("magit-branch-remote", "(:foreground ,accent-dim)");
+  face("magit-tag", "(:foreground ,warning)");
+  face("magit-hash", "(:foreground ,dim)");
+  face("magit-log-author", "(:foreground ,sand)");
+  face("magit-log-date", "(:foreground ,dim)");
+  face("magit-diff-file-heading", "(:foreground ,fg :weight bold)");
+  face("magit-diff-hunk-heading", "(:background ,raised :foreground ,accent)");
+  face("magit-diff-hunk-heading-highlight", "(:background ,border :foreground ,mint)");
+  face("magit-diff-added", "(:foreground ,accent)");
+  face("magit-diff-added-highlight", "(:background ,accent-soft :foreground ,mint)");
+  face("magit-diff-removed", "(:foreground ,error)");
+  face("magit-diff-removed-highlight", "(:background ,error-soft :foreground ,red)");
+  face("magit-diff-context", "(:foreground ,muted)");
+  face("magit-diff-context-highlight", "(:background ,surface :foreground ,fg)");
+  face("magit-process-ok", "(:foreground ,accent)");
+  face("magit-process-ng", "(:foreground ,error)");
+  face("magit-signature-good", "(:foreground ,accent)");
+  face("magit-signature-bad", "(:foreground ,error)");
+  face("magit-signature-untrusted", "(:foreground ,warning)");
+
+  group("Diff — used by magit and vc");
+  face("diff-added", "(:foreground ,accent)");
+  face("diff-removed", "(:foreground ,error)");
+  face("diff-changed", "(:foreground ,warning)");
+  face("diff-header", "(:foreground ,muted)");
+  face("diff-file-header", "(:foreground ,fg :weight bold)");
+
+  group("Dired");
+  face("dired-directory", "(:foreground ,accent)");
+  face("dired-marked", "(:foreground ,warning)");
+  face("dired-symlink", "(:foreground ,accent-light :slant italic)");
+  face("dired-ignored", "(:foreground ,dim)");
+
+  group("Diagnostics");
+  face("flymake-error", "(:underline (:style wave :color ,error))");
+  face("flymake-warning", "(:underline (:style wave :color ,warning))");
+  face("flymake-note", "(:underline (:style wave :color ,sage))");
+  face("flyspell-incorrect", "(:underline (:style wave :color ,error))");
+  face("flyspell-duplicate", "(:underline (:style wave :color ,warning))");
+
+  group("Commit messages");
+  face("git-commit-summary", "(:foreground ,mint)");
+  face("git-commit-overlong-summary", "(:foreground ,error)");
+  face("git-commit-nonempty-second-line", "(:foreground ,warning)");
+
+  group("Shell");
+  face("eshell-prompt", "(:foreground ,accent :weight bold)");
+
+  const varLines = vars.map(([name, value]) => `        (${name} "${value}")`).join("\n");
+
+  return `;;; kurotake-theme.el --- Kurotake theme for Emacs -*- lexical-binding: t; -*-
+
+;; Generated from palette.json by src/targets/emacs.mjs — run \`npm run
+;; build\` in the kurotake-theme repo to refresh this file. Do not edit
+;; it by hand: change the palette or the target and rebuild.
+
+;; Kurotake: charcoal and bamboo green. Faces are grouped per package,
+;; doom-themes style, and every color comes from the same palette as the
+;; VS Code, herdr, OpenCode, cosmic-term and COSMIC ports.
+
+(deftheme kurotake "Kurotake — charcoal and bamboo green, from the shared palette.")
+
+(let* ((class '((class color) (min-colors 89)))
+${varLines})
+  (custom-theme-set-faces
+   'kurotake
+${faces.join("\n")}))
+
+(provide-theme 'kurotake)
+
+;;; kurotake-theme.el ends here
+`;
+}
