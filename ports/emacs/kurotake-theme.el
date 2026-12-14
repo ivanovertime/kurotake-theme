@@ -39,7 +39,23 @@
         (orange "#cd853f")
         (mint "#98fb98")
         (aqua "#afeeee")
-        (red "#ff7f50"))
+        (red "#ff7f50")
+        (ansi-black "#2d2d2d")
+        (ansi-bright-black "#4a4a4a")
+        (ansi-red "#d2691e")
+        (ansi-bright-red "#ff7f50")
+        (ansi-green "#7db46c")
+        (ansi-bright-green "#98fb98")
+        (ansi-yellow "#daa520")
+        (ansi-bright-yellow "#f0e68c")
+        (ansi-blue "#8fbc8f")
+        (ansi-bright-blue "#afeeee")
+        (ansi-magenta "#cd853f")
+        (ansi-bright-magenta "#deb887")
+        (ansi-cyan "#90ee90")
+        (ansi-bright-cyan "#e0ffff")
+        (ansi-white "#e6e6e6")
+        (ansi-bright-white "#ffffff"))
   (custom-theme-set-faces
    'kurotake
    ;; Base
@@ -594,7 +610,28 @@
    `(git-commit-overlong-summary ((,class (:foreground ,error))))
    `(git-commit-nonempty-second-line ((,class (:foreground ,warning))))
    ;; Shell
-   `(eshell-prompt ((,class (:foreground ,accent :weight bold))))))
+   `(eshell-prompt ((,class (:foreground ,accent :weight bold))))
+   ;; Term — ansi colors
+   `(term-color-black ((,class (:background ,ansi-black :foreground ,ansi-black))))
+   `(term-color-bright-black ((,class (:background ,ansi-bright-black :foreground ,ansi-bright-black))))
+   `(term-color-red ((,class (:background ,ansi-red :foreground ,ansi-red))))
+   `(term-color-bright-red ((,class (:background ,ansi-bright-red :foreground ,ansi-bright-red))))
+   `(term-color-green ((,class (:background ,ansi-green :foreground ,ansi-green))))
+   `(term-color-bright-green ((,class (:background ,ansi-bright-green :foreground ,ansi-bright-green))))
+   `(term-color-yellow ((,class (:background ,ansi-yellow :foreground ,ansi-yellow))))
+   `(term-color-bright-yellow ((,class (:background ,ansi-bright-yellow :foreground ,ansi-bright-yellow))))
+   `(term-color-blue ((,class (:background ,ansi-blue :foreground ,ansi-blue))))
+   `(term-color-bright-blue ((,class (:background ,ansi-bright-blue :foreground ,ansi-bright-blue))))
+   `(term-color-magenta ((,class (:background ,ansi-magenta :foreground ,ansi-magenta))))
+   `(term-color-bright-magenta ((,class (:background ,ansi-bright-magenta :foreground ,ansi-bright-magenta))))
+   `(term-color-cyan ((,class (:background ,ansi-cyan :foreground ,ansi-cyan))))
+   `(term-color-bright-cyan ((,class (:background ,ansi-bright-cyan :foreground ,ansi-bright-cyan))))
+   `(term-color-white ((,class (:background ,ansi-white :foreground ,ansi-white))))
+   `(term-color-bright-white ((,class (:background ,ansi-bright-white :foreground ,ansi-bright-white))))))
+
+(custom-theme-set-variables
+ 'kurotake
+ '(ansi-color-names-vector ["#2d2d2d" "#d2691e" "#7db46c" "#daa520" "#8fbc8f" "#cd853f" "#90ee90" "#e6e6e6"]))
 
 (provide-theme 'kurotake)
 

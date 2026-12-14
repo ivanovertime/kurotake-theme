@@ -43,7 +43,11 @@ export function emacsTheme(palette) {
     ["orange", c.orange],
     ["mint", c.mint],
     ["aqua", c.aqua],
-    ["red", palette.ramps.red["400"]]
+    ["red", palette.ramps.red["400"]],
+    ...["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"].flatMap((name) => [
+      [`ansi-${name}`, palette.ansi.normal[name]],
+      [`ansi-bright-${name}`, palette.ansi.bright[name]]
+    ])
   ];
 
   const faces = [];
@@ -628,6 +632,16 @@ export function emacsTheme(palette) {
   group("Shell");
   face("eshell-prompt", "(:foreground ,accent :weight bold)");
 
+  group("Term — ansi colors");
+  for (const name of ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]) {
+    face(`term-color-${name}`, `(:background ,ansi-${name} :foreground ,ansi-${name})`);
+    face(`term-color-bright-${name}`, `(:background ,ansi-bright-${name} :foreground ,ansi-bright-${name})`);
+  }
+
+  const ansiVector = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
+    .map((name) => `"${palette.ansi.normal[name]}"`)
+    .join(" ");
+
   const varLines = vars.map(([name, value]) => `        (${name} "${value}")`).join("\n");
 
   return `;;; kurotake-theme.el --- Kurotake theme for Emacs -*- lexical-binding: t; -*-
@@ -647,6 +661,10 @@ ${varLines})
   (custom-theme-set-faces
    'kurotake
 ${faces.join("\n")}))
+
+(custom-theme-set-variables
+ 'kurotake
+ '(ansi-color-names-vector [${ansiVector}]))
 
 (provide-theme 'kurotake)
 
