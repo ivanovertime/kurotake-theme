@@ -107,8 +107,8 @@ leaf, a middle sheath, a base and a lower leaf, all separated by negative space.
 The base and lower leaf share the same circular crop at the bottom; the upper
 leaves are untouched. The brand target colors them from the palette; the mono
 variant uses `currentColor`. The extension icon is the same mark in a charcoal
-rounded tile (`ports/brand/kurotake-icon.svg`). If the mark originates from a
-third-party icon set, record its license here before publishing.
+rounded tile (`ports/brand/kurotake-icon.svg`). The mark is an original design
+drawn for this theme; it does not come from a third-party icon set.
 
 ## License
 
