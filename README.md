@@ -13,6 +13,10 @@
 
 Charcoal and bamboo-green theme, generated for every app from one palette.
 
+## Screenshots
+
+![Kurotake in GNU Emacs — an org task file beside the build source](assets/screenshots/emacs.png)
+
 
 ## Ports
 
