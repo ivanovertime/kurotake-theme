@@ -5,6 +5,10 @@
   </picture>
 </p>
 
+<p align="center">
+  <a href="https://github.com/ivanovertime/kurotake-theme/actions/workflows/check.yml"><img alt="check" src="https://github.com/ivanovertime/kurotake-theme/actions/workflows/check.yml/badge.svg"></a>
+</p>
+
 # Kurotake
 
 Charcoal and bamboo-green theme, generated for every app from one palette.
