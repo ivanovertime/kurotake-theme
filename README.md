@@ -17,6 +17,7 @@ Charcoal and bamboo-green theme, generated for every app from one palette.
 | VS Code / VSCodium | `ports/vscode/` | extension directory or `.vsix` |
 | herdr | `ports/herdr/kurotake.json` | `~/.config/herdr-app/themes/` |
 | OpenCode | `ports/opencode/kurotake.json` | `~/.config/opencode/themes/` |
+| GNU Emacs | `ports/emacs/kurotake-theme.el` | `custom-theme-load-path`, then `M-x load-theme RET kurotake` |
 | cosmic-term | `ports/cosmic-term/kurotake.ron` | View → Color schemes → Import |
 | COSMIC desktop | `ports/cosmic-theme/kurotake-dark.ron` | Settings → Desktop → Appearance → Import |
 | Brand | `ports/brand/` | SVG mark and PNG renders |
@@ -51,6 +52,22 @@ cp ports/opencode/kurotake.json ~/.config/opencode/themes/
 ```
 
 Select it with `theme.name` in `cli.json` or the `/theme` picker.
+
+### GNU Emacs
+
+Copy `ports/emacs/kurotake-theme.el` into a directory on `custom-theme-load-path`
+(`~/.config/emacs/themes/` if you follow the snippet below) and load it:
+
+```elisp
+(add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
+(load-theme 'kurotake t)
+```
+
+Faces are grouped per package, doom-themes style: base chrome, font-lock, the
+vertico/corfu/consult/orderless/marginalia stack, magit/transient/diff-hl,
+org/org-modern, denote, markdown, dashboard, doom-modeline, which-key,
+rainbow-delimiters, eglot, web-mode, and the ansi-term colors from the same
+`ansi` palette as the VS Code terminal.
 
 ### cosmic-term
 
