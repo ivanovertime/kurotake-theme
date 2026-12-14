@@ -21,6 +21,7 @@ export function emacsTheme(palette) {
     ["border", c.border],
     ["dim", c.dim],
     ["muted", c.muted],
+    ["fg-dim", c.fgDim],
     ["fg", c.fg],
     ["selection", blend(c.accent, c.bg, 0.3)],
     ["accent", c.accent],
@@ -77,6 +78,42 @@ export function emacsTheme(palette) {
   face("tab-bar", "(:background ,surface :foreground ,dim)");
   face("tab-bar-tab", "(:background ,bg :foreground ,fg)");
   face("tab-bar-tab-inactive", "(:background ,surface :foreground ,dim)");
+
+  group("Mode line — doom-modeline and envrc");
+  face("mode-line-active", "(:background ,surface :foreground ,accent :box nil)");
+  face("doom-modeline", "(:foreground ,fg)");
+  face("doom-modeline-bar", "(:background ,accent)");
+  face("doom-modeline-bar-inactive", "(:background ,border)");
+  face("doom-modeline-buffer-path", "(:foreground ,accent)");
+  face("doom-modeline-buffer-file", "(:foreground ,fg)");
+  face("doom-modeline-buffer-major-mode", "(:foreground ,sage)");
+  face("doom-modeline-buffer-minor-mode", "(:foreground ,dim)");
+  face("doom-modeline-buffer-modified", "(:foreground ,error)");
+  face("doom-modeline-project-dir", "(:foreground ,sand)");
+  face("doom-modeline-project-parent-dir", "(:foreground ,dim)");
+  face("doom-modeline-project-name", "(:foreground ,fg-dim)");
+  face("doom-modeline-project-root-dir", "(:foreground ,fg)");
+  face("doom-modeline-workspace-name", "(:foreground ,accent)");
+  face("doom-modeline-persp-name", "(:foreground ,fg-dim)");
+  face("doom-modeline-persp-buffer-not-in-persp", "(:foreground ,warning)");
+  face("doom-modeline-vcs-default", "(:foreground ,accent)");
+  face("doom-modeline-error", "(:foreground ,error)");
+  face("doom-modeline-warning", "(:foreground ,warning)");
+  face("doom-modeline-info", "(:foreground ,sage)");
+  face("doom-modeline-success", "(:foreground ,accent)");
+  face("doom-modeline-debug", "(:foreground ,warning)");
+  face("doom-modeline-host", "(:foreground ,fg-dim)");
+  face("doom-modeline-input-method", "(:foreground ,fg-dim)");
+  face("doom-modeline-notification", "(:foreground ,warning)");
+  face("doom-modeline-urgent", "(:foreground ,error)");
+  face("doom-modeline-unread-number", "(:foreground ,warning)");
+  face("doom-modeline-emphasis", "(:foreground ,fg :weight bold)");
+  face("doom-modeline-highlight", "(:foreground ,accent-light)");
+  face("doom-modeline-time", "(:foreground ,fg-dim)");
+  face("doom-modeline-compilation", "(:foreground ,fg)");
+  face("envrc-mode-line-on-face", "(:foreground ,accent)");
+  face("envrc-mode-line-error-face", "(:foreground ,error)");
+  face("envrc-mode-line-none-face", "(:foreground ,dim)");
 
   group("Search and matching");
   face("isearch", "(:background ,accent :foreground ,bg)");
