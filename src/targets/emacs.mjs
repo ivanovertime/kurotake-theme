@@ -34,6 +34,12 @@ export function emacsTheme(palette) {
     ["warning", c.warning],
     ["error", c.error],
     ["error-soft", blend(c.error, c.bg, 0.15)],
+    ["warning-soft", blend(c.warning, c.bg, 0.12)],
+    ["sand-soft", blend(c.sand, c.bg, 0.12)],
+    ["subtle", c.subtle],
+    ["success-bg", palette.extra.successBg],
+    ["error-bg", palette.extra.errorBg],
+    ["warning-bg", palette.extra.warningBg],
     ["orange", c.orange],
     ["mint", c.mint],
     ["aqua", c.aqua],
@@ -284,12 +290,122 @@ export function emacsTheme(palette) {
   face("magit-signature-bad", "(:foreground ,error)");
   face("magit-signature-untrusted", "(:foreground ,warning)");
 
+  group("Magit extensions — branches, sequences, blame, rebase");
+  face("magit-branch-current", "(:foreground ,mint :weight bold)");
+  face("magit-branch-upstream", "(:foreground ,accent-dim)");
+  face("magit-branch-remote-head", "(:foreground ,sand)");
+  face("magit-branch-warning", "(:foreground ,error :weight bold)");
+  face("magit-dimmed", "(:foreground ,dim)");
+  face("magit-filename", "(:foreground ,fg)");
+  face("magit-header-line", "(:background ,surface :foreground ,fg)");
+  face("magit-header-line-key", "(:foreground ,accent-light :weight bold)");
+  face("magit-log-graph", "(:foreground ,muted)");
+  face("magit-mode-line-process", "(:foreground ,warning)");
+  face("magit-mode-line-process-error", "(:foreground ,error)");
+  face("magit-refname", "(:foreground ,dim)");
+  face("magit-refname-pullreq", "(:foreground ,dim)");
+  face("magit-refname-stash", "(:foreground ,dim)");
+  face("magit-refname-wip", "(:foreground ,dim)");
+  face("magit-keyword", "(:foreground ,sand)");
+  face("magit-keyword-squash", "(:foreground ,warning)");
+  face("magit-bisect-good", "(:foreground ,accent)");
+  face("magit-bisect-bad", "(:foreground ,error)");
+  face("magit-bisect-skip", "(:foreground ,warning)");
+  face("magit-cherry-equivalent", "(:foreground ,dim)");
+  face("magit-cherry-unmatched", "(:foreground ,mint)");
+  face("magit-sequence-done", "(:foreground ,dim)");
+  face("magit-sequence-drop", "(:foreground ,error)");
+  face("magit-sequence-exec", "(:foreground ,sand)");
+  face("magit-sequence-head", "(:foreground ,accent)");
+  face("magit-sequence-onto", "(:foreground ,accent-dim)");
+  face("magit-sequence-part", "(:foreground ,warning)");
+  face("magit-sequence-pick", "(:foreground ,mint)");
+  face("magit-sequence-stop", "(:foreground ,dim)");
+  face("magit-blame-heading", "(:background ,raised :foreground ,fg)");
+  face("magit-blame-highlight", "(:background ,raised :foreground ,mint)");
+  face("magit-blame-dimmed", "(:foreground ,dim)");
+  face("magit-blame-date", "(:foreground ,dim)");
+  face("magit-blame-hash", "(:foreground ,dim)");
+  face("magit-blame-margin", "(:foreground ,dim)");
+  face("magit-blame-name", "(:foreground ,sand)");
+  face("magit-blame-summary", "(:foreground ,fg)");
+  face("magit-diff-file-heading-highlight", "(:background ,surface :foreground ,fg)");
+  face("magit-diff-file-heading-selection", "(:background ,surface :foreground ,accent-light)");
+  face("magit-diff-hunk-heading-selection", "(:background ,surface :foreground ,accent-light)");
+  face("magit-diff-base", "(:foreground ,warning)");
+  face("magit-diff-base-highlight", "(:background ,warning-soft :foreground ,warning)");
+  face("magit-diff-our", "(:foreground ,mint)");
+  face("magit-diff-our-highlight", "(:background ,accent-soft :foreground ,mint)");
+  face("magit-diff-their", "(:foreground ,sand)");
+  face("magit-diff-their-highlight", "(:background ,sand-soft :foreground ,sand)");
+  face("magit-diff-conflict-heading", "(:background ,surface :foreground ,warning)");
+  face("magit-diff-conflict-heading-highlight", "(:background ,raised :foreground ,warning)");
+  face("magit-diff-revision-summary", "(:foreground ,muted)");
+  face("magit-diff-revision-summary-highlight", "(:background ,raised :foreground ,fg)");
+  face("magit-diffstat-added", "(:foreground ,accent)");
+  face("magit-diffstat-removed", "(:foreground ,error)");
+  face("magit-diff-whitespace-warning", "(:background ,error)");
+  face("git-rebase-hash", "(:foreground ,dim)");
+  face("git-rebase-description", "(:foreground ,fg)");
+  face("git-rebase-action", "(:foreground ,warning)");
+  face("git-rebase-label", "(:foreground ,sand)");
+  face("git-rebase-comment-heading", "(:foreground ,accent)");
+  face("git-rebase-comment-hash", "(:foreground ,dim)");
+  face("git-rebase-killed-action", "(:foreground ,dim)");
+
+  group("Transient — magit popups");
+  face("transient-heading", "(:foreground ,accent :weight bold)");
+  face("transient-key", "(:foreground ,accent-light :weight bold)");
+  face("transient-key-exit", "(:foreground ,error)");
+  face("transient-key-return", "(:foreground ,sand)");
+  face("transient-key-stay", "(:foreground ,accent)");
+  face("transient-key-recurse", "(:foreground ,warning)");
+  face("transient-key-stack", "(:foreground ,warning)");
+  face("transient-key-noop", "(:foreground ,dim)");
+  face("transient-argument", "(:foreground ,mint)");
+  face("transient-value", "(:foreground ,sand)");
+  face("transient-inactive-argument", "(:foreground ,dim)");
+  face("transient-inactive-value", "(:foreground ,dim)");
+  face("transient-inapt-argument", "(:foreground ,dim)");
+  face("transient-active-infix", "(:background ,raised :foreground ,mint)");
+  face("transient-enabled-suffix", "(:foreground ,accent :weight bold)");
+  face("transient-disabled-suffix", "(:foreground ,dim)");
+  face("transient-inapt-suffix", "(:foreground ,dim :slant italic)");
+  face("transient-higher-level", "(:foreground ,warning)");
+  face("transient-nonstandard-key", "(:foreground ,warning)");
+  face("transient-mismatched-key", "(:foreground ,error)");
+  face("transient-unreachable", "(:foreground ,dim)");
+  face("transient-unreachable-key", "(:foreground ,dim)");
+  face("transient-delimiter", "(:foreground ,dim)");
+
   group("Diff — used by magit and vc");
   face("diff-added", "(:foreground ,accent)");
   face("diff-removed", "(:foreground ,error)");
   face("diff-changed", "(:foreground ,warning)");
   face("diff-header", "(:foreground ,muted)");
   face("diff-file-header", "(:foreground ,fg :weight bold)");
+
+  group("diff-hl and smerge");
+  face("diff-hl-insert", "(:foreground ,accent)");
+  face("diff-hl-delete", "(:foreground ,error)");
+  face("diff-hl-change", "(:foreground ,warning)");
+  face("diff-hl-margin-insert", "(:background ,success-bg :foreground ,accent)");
+  face("diff-hl-margin-delete", "(:background ,error-bg :foreground ,error)");
+  face("diff-hl-margin-change", "(:background ,warning-bg :foreground ,warning)");
+  face("diff-hl-margin-ignored", "(:background ,subtle :foreground ,dim)");
+  face("diff-hl-margin-unknown", "(:background ,subtle :foreground ,dim)");
+  face("diff-hl-dired-insert", "(:foreground ,accent)");
+  face("diff-hl-dired-delete", "(:foreground ,error)");
+  face("diff-hl-dired-change", "(:foreground ,warning)");
+  face("diff-hl-dired-ignored", "(:foreground ,dim)");
+  face("diff-hl-dired-unknown", "(:foreground ,dim)");
+  face("smerge-lower", "(:foreground ,accent)");
+  face("smerge-upper", "(:foreground ,error)");
+  face("smerge-base", "(:foreground ,warning)");
+  face("smerge-markers", "(:foreground ,dim)");
+  face("smerge-refined-added", "(:foreground ,mint)");
+  face("smerge-refined-removed", "(:foreground ,red)");
+  face("smerge-refined-changed", "(:foreground ,warning)");
 
   group("Dired");
   face("dired-directory", "(:foreground ,accent)");
