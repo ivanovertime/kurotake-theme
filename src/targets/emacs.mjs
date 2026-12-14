@@ -36,6 +36,7 @@ export function emacsTheme(palette) {
     ["error-soft", blend(c.error, c.bg, 0.15)],
     ["orange", c.orange],
     ["mint", c.mint],
+    ["aqua", c.aqua],
     ["red", palette.ramps.red["400"]]
   ];
 
@@ -158,6 +159,68 @@ export function emacsTheme(palette) {
   face("marginalia-date", "(:foreground ,muted)");
   face("marginalia-mode", "(:foreground ,sand)");
   face("marginalia-type", "(:foreground ,accent-dim)");
+
+  group("Completion extensions — corfu, orderless, consult, marginalia");
+  face("corfu-default", "(:background ,bg :foreground ,fg)");
+  face("corfu-current", "(:background ,raised :foreground ,fg)");
+  face("corfu-bar", "(:background ,border)");
+  face("corfu-border", "(:background ,border)");
+  face("corfu-echo", "(:foreground ,fg)");
+  face("corfu-annotations", "(:foreground ,muted)");
+  face("corfu-deprecated", "(:foreground ,error :strike-through t)");
+  face("corfu-popupinfo", "(:background ,bg :foreground ,fg)");
+  face("orderless-match-face-0", "(:foreground ,accent)");
+  face("orderless-match-face-1", "(:foreground ,warning)");
+  face("orderless-match-face-2", "(:foreground ,orange)");
+  face("orderless-match-face-3", "(:foreground ,aqua)");
+  face("consult-preview-line", "(:background ,selection :foreground ,fg)");
+  face("consult-preview-match", "(:background ,raised :foreground ,accent-light)");
+  face("consult-preview-insertion", "(:background ,selection)");
+  face("consult-highlight-match", "(:background ,raised :foreground ,mint)");
+  face("consult-highlight-mark", "(:background ,raised)");
+  face("consult-line-number", "(:foreground ,dim)");
+  face("consult-line-number-prefix", "(:foreground ,dim)");
+  face("consult-line-number-wrapped", "(:foreground ,warning)");
+  face("consult-imenu-prefix", "(:foreground ,dim)");
+  face("consult-narrow-indicator", "(:foreground ,warning)");
+  face("consult-help", "(:foreground ,muted)");
+  face("consult-key", "(:foreground ,accent)");
+  face("consult-async-split", "(:foreground ,error)");
+  face("consult-async-running", "(:foreground ,warning)");
+  face("consult-async-finished", "(:foreground ,accent)");
+  face("consult-async-failed", "(:foreground ,error)");
+  face("consult-async-option", "(:foreground ,sand)");
+  face("consult-bookmark", "(:foreground ,fg)");
+  face("consult-buffer", "(:foreground ,fg)");
+  face("consult-file", "(:foreground ,fg)");
+  face("consult-grep-context", "(:foreground ,muted)");
+  face("marginalia-key", "(:foreground ,accent)");
+  face("marginalia-value", "(:foreground ,fg-dim)");
+  face("marginalia-function", "(:foreground ,accent-light)");
+  face("marginalia-variable", "(:foreground ,sand)");
+  face("marginalia-symbol", "(:foreground ,sage)");
+  face("marginalia-number", "(:foreground ,warning)");
+  face("marginalia-string", "(:foreground ,accent-light)");
+  face("marginalia-list", "(:foreground ,fg-dim)");
+  face("marginalia-char", "(:foreground ,fg-dim)");
+  face("marginalia-version", "(:foreground ,fg-dim)");
+  face("marginalia-true", "(:foreground ,accent)");
+  face("marginalia-null", "(:foreground ,dim)");
+  face("marginalia-on", "(:foreground ,accent)");
+  face("marginalia-off", "(:foreground ,dim)");
+  face("marginalia-installed", "(:foreground ,accent)");
+  face("marginalia-modified", "(:foreground ,warning)");
+  face("marginalia-archive", "(:foreground ,muted)");
+  face("marginalia-lighter", "(:foreground ,dim)");
+  face("marginalia-file-owner", "(:foreground ,dim)");
+  face("marginalia-file-priv-dir", "(:foreground ,accent)");
+  face("marginalia-file-priv-read", "(:foreground ,muted)");
+  face("marginalia-file-priv-write", "(:foreground ,warning)");
+  face("marginalia-file-priv-exec", "(:foreground ,orange)");
+  face("marginalia-file-priv-link", "(:foreground ,sand)");
+  face("marginalia-file-priv-no", "(:foreground ,dim)");
+  face("marginalia-file-priv-other", "(:foreground ,muted)");
+  face("marginalia-file-priv-rare", "(:foreground ,warning)");
 
   group("Org");
   face("org-level-1", "(:foreground ,accent :weight bold)");
